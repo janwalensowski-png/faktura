@@ -2,8 +2,7 @@
 <xsl:stylesheet version="1.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
     <xsl:output method="html" encoding="UTF-8" indent="yes"/>
-  <xsl:decimal-format name="pl" decimal-separator="," grouping-separator=" "/>
-
+    <xsl:decimal-format name="pl" decimal-separator="," grouping-separator=" "/>
     <!-- Rekurencyjne sumowanie wartości wszystkich produktów (ilosc * cena_jedn) -->
     <xsl:template name="suma-wartosci">
         <xsl:param name="lista" select="/rachunek/produkty/produkt"/>
