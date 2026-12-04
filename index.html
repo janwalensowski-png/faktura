@@ -9,25 +9,43 @@
 
   <script>
     Promise.all([
-      fetch("faktura.xml").then(r => r.text()),
-      fetch("faktura.xsl").then(r => r.text())
+      fetch("faktura.xml").then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status + " dla faktura.xml");
+        return r.text();
+      }),
+      fetch("faktura.xsl").then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status + " dla faktura.xsl");
+        return r.text();
+      })
     ])
     .then(([xmlText, xslText]) => {
       const parser = new DOMParser();
       const xmlDoc = parser.parseFromString(xmlText, "application/xml");
       const xslDoc = parser.parseFromString(xslText, "application/xml");
 
-      if (typeof XSLTProcessor !== "undefined") {
-        const processor = new XSLTProcessor();
-        processor.importStylesheet(xslDoc);
-        const fragment = processor.transformToFragment(xmlDoc, document);
-        const target = document.getElementById("wynik");
-        target.innerHTML = "";
-        target.appendChild(fragment);
-      } else {
-        document.getElementById("wynik").innerHTML =
-          "<p style='font-family:sans-serif;padding:20px;'>Przeglądarka całkowicie usunęła XSLTProcessor. W razie potrzeby mogę przygotować wersję renderującą fakturę bezpośrednio w HTML/JS z pliku faktura.xml.</p>";
+      if (xmlDoc.querySelector("parsererror")) {
+        throw new Error("Błąd składni w faktura.xml");
       }
+      if (xslDoc.querySelector("parsererror")) {
+        throw new Error("Błąd składni w faktura.xsl");
+      }
+
+      if (typeof XSLTProcessor === "undefined") {
+        throw new Error("Przeglądarka nie obsługuje XSLTProcessor");
+      }
+
+      const processor = new XSLTProcessor();
+      processor.importStylesheet(xslDoc);
+      const fragment = processor.transformToFragment(xmlDoc, document);
+
+      if (!fragment) {
+        throw new Error("Transformacja XSLT zwróciła pusty wynik (null)");
+      }
+
+      const target = document.getElementById("wynik");
+      target.innerHTML = "";
+      document.head.append(...fragment.querySelectorAll("style"));
+      target.appendChild(fragment);
     })
     .catch(err => {
       document.getElementById("wynik").textContent = "Błąd wczytywania: " + err.message;
