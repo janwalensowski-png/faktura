@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="faktura.xsl"?>
+<rachunek>
+    <naglowek>
+        <typ>ORYGINAŁ</typ>
+        <numer>14/12/2026</numer>
+        <miejscowosc>Józefów</miejscowosc>
+        <data>04.12.2026</data>
+        <rok_koncowka>26</rok_koncowka>
+        <bank>PKO Bank Polski</bank>
+        <sposob_zaplaty>Przelew</sposob_zaplaty>
+        <termin_zaplaty>18.12.2026</termin_zaplaty>
+        <nr_konta>12 1020 4900 0000 1234 5678 9012</nr_konta>
+    </naglowek>
+
+    <sprzedawca>
+        <nazwa>Firma Usługowo-Handlowa "XPath"</nazwa>
+        <adres>ul. Przykładowa 10, 05-410 Józefów</adres>
+        <nr_ident>521-123-45-67</nr_ident>
+    </sprzedawca>
+
+    <nabywca>
+        <nazwa>Jan Kowalski - Studio Web</nazwa>
+        <adres>ul. Słoneczna 5, 00-001 Warszawa</adres>
+        <nip>951-987-65-43</nip>
+    </nabywca>
+
+    <!-- Stawka VAT w procentach (np. 23) -->
+    <stawka_vat>23</stawka_vat>
+
+    <produkty>
+        <produkt>
+            <nazwa>Klawiatura mechaniczna</nazwa>
+            <jm>szt.</jm>
+            <ilosc>2</ilosc>
+            <cena_jedn>249.50</cena_jedn>
+        </produkt>
+        <produkt>
+            <nazwa>Mysz bezprzewodowa</nazwa>
+            <jm>szt.</jm>
+            <ilosc>3</ilosc>
+            <cena_jedn>89.00</cena_jedn>
+        </produkt>
+        <produkt>
+            <nazwa>Kabel USB-C 2m</nazwa>
+            <jm>szt.</jm>
+            <ilosc>4</ilosc>
+            <cena_jedn>24.75</cena_jedn>
+        </produkt>
+    </produkty>
+</rachunek>

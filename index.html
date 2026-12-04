@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Podgląd faktury XML + XSL</title>
+</head>
+<body>
+  <div id="wynik">Ładowanie faktury...</div>
+
+  <script>
+    Promise.all([
+      fetch("faktura.xml").then(r => r.text()),
+      fetch("faktura.xsl").then(r => r.text())
+    ])
+    .then(([xmlText, xslText]) => {
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(xmlText, "application/xml");
+      const xslDoc = parser.parseFromString(xslText, "application/xml");
+
+      if (typeof XSLTProcessor !== "undefined") {
+        const processor = new XSLTProcessor();
+        processor.importStylesheet(xslDoc);
+        const fragment = processor.transformToFragment(xmlDoc, document);
+        const target = document.getElementById("wynik");
+        target.innerHTML = "";
+        target.appendChild(fragment);
+      } else {
+        document.getElementById("wynik").innerHTML =
+          "<p style='font-family:sans-serif;padding:20px;'>Przeglądarka całkowicie usunęła XSLTProcessor. W razie potrzeby mogę przygotować wersję renderującą fakturę bezpośrednio w HTML/JS z pliku faktura.xml.</p>";
+      }
+    })
+    .catch(err => {
+      document.getElementById("wynik").textContent = "Błąd wczytywania: " + err.message;
+    });
+  </script>
+</body>
+</html>
